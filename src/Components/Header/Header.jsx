@@ -14,7 +14,17 @@ const Header = () => {
         <div className="ll_holder">
           {/* logo */}
           <div>
-            <h1>Logo</h1>
+            <Link
+              to="/"
+              style={{
+                textDecoration: "none",
+                fontWeight: "bold",
+                fontSize: "2rem",
+                color: "black",
+              }}
+            >
+              Logo
+            </Link>
           </div>
 
           {/* links */}
@@ -48,8 +58,12 @@ const Header = () => {
             </p>
           </div>
 
-          <button className="Header_login_btn">Login</button>
-          <button className="Header_signup_btn">Sign up</button>
+          <Link to="Login" className="Header_login_btn">
+            Login
+          </Link>
+          <Link to="/Signup" className="Header_signup_btn">
+            Sign up
+          </Link>
         </div>
 
         {/* Mobile menu */}

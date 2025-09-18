@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 const Login = () => {
   const [form, setForm] = useState({
@@ -20,13 +21,13 @@ const Login = () => {
 
     try {
       const response = await axios.post(
-        "https://typescript-auth-d8zb.onrender.com/api/users",
+        "https://typescript-auth-d8zb.onrender.com/api/users/data",
         form
-      ); // replace with full API URL if needed
-      setMessage("Login successful! Redirecting...");
+      );
+      setMessage("Login successful!");
       // Simulate redirect
       setTimeout(() => {
-        window.location.href = "/dashboard";
+        window.location.href = "/";
       }, 1500);
     } catch (err) {
       setError("Invalid email or password. Please try again.");
@@ -34,33 +35,47 @@ const Login = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="login-form">
-      <h2>Login</h2>
+    <div
+      style={{
+        width: "100%",
+        height: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <form
+        onSubmit={handleSubmit}
+        className="login-form"
+        style={{ textAlign: "center" }}
+      >
+        <h2>Login</h2>
 
-      {/* Email */}
-      <input
-        type="email"
-        name="email"
-        placeholder="Email"
-        value={form.email}
-        onChange={handleChange}
-      />
+        {/* Email */}
+        <input
+          type="email"
+          name="email"
+          placeholder="Email"
+          value={form.email}
+          onChange={handleChange}
+        />
 
-      {/* Password */}
-      <input
-        type="password"
-        name="password"
-        placeholder="Password"
-        value={form.password}
-        onChange={handleChange}
-      />
+        {/* Password */}
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          value={form.password}
+          onChange={handleChange}
+        />
 
-      <button type="submit">Login</button>
+        <button type="submit">Login</button>
 
-      {/* Messages */}
-      {message && <p className="success">{message}</p>}
-      {error && <p className="error">{error}</p>}
-    </form>
+        {/* Messages */}
+        {message && <p className="success">{message}</p>}
+        {error && <p className="error">{error}</p>}
+      </form>
+    </div>
   );
 };
 
