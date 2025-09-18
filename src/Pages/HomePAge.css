@@ -1,0 +1,9 @@
+.HomePage_comtent {
+  /* background-color: blue; */
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgb(35, 35, 35);
+}
